@@ -52,6 +52,9 @@ const updateNowPlaying = async () => {
     artist: track.artists.map((artist) => artist.name).join(', '),
     year: Number(String(track.album.release_date).slice(0, 4)),
   }
+  if (track.external_urls?.spotify) {
+    nowPlaying.url = track.external_urls.spotify
+  }
   if (JSON.stringify(profile.nowPlaying) === JSON.stringify(nowPlaying)) {
     console.log('spotify: now-playing unchanged')
     return false

@@ -62,14 +62,20 @@ const eqBars = [
   { height: 14, duration: '1.3s', delay: '-0.9s' },
 ]
 
-const nowPlayingStrip = ({ ui, nowPlaying }) => `<div class="now-playing">
+const nowPlayingStrip = ({ ui, nowPlaying }) => {
+  const title = nowPlaying.url
+    ? `<a class="np-link" href="${esc(nowPlaying.url)}" target="_blank" rel="noopener">${esc(nowPlaying.title)}</a>`
+    : esc(nowPlaying.title)
+  return `<div class="now-playing" data-now-playing>
 <span class="eq" aria-hidden="true">${eqBars.map((bar) => `<span class="eq-bar" style="height:${bar.height}px;animation-duration:${bar.duration};animation-delay:${bar.delay}"></span>`).join('')}</span>
-<span class="np-text"><span class="np-label">${esc(ui.nowPlayingLabel)}</span><span class="np-track">${esc(nowPlaying.title)} — ${esc(nowPlaying.artist)} (${nowPlaying.year})</span></span>
+<span class="np-text"><span class="np-label">${esc(ui.nowPlayingLabel)}</span><span class="np-track"><span class="np-track-scroll" data-np-scroll>${title} — ${esc(nowPlaying.artist)} (${nowPlaying.year})</span></span></span>
 </div>`
+}
 
 const identityCard = ({ ui, profile }) => `<aside class="identity-card">
 <dl>
 <div class="id-row"><dt>${esc(ui.locationLabel)}</dt><dd>${esc(profile.location)}</dd></div>
+<div class="id-row"><dt>${esc(ui.languagesLabel)}</dt><dd>${esc(profile.languages)}</dd></div>
 <div class="id-row"><dt>${esc(ui.playsLabel)}</dt><dd>${esc(profile.plays)}</dd></div>
 </dl>
 ${nowPlayingStrip({ ui, nowPlaying: profile.nowPlaying })}

@@ -1,7 +1,8 @@
 name: "[YOUR NAME]"
 siteUrl: https://[YOUR-DOMAIN]
-bio: "[YOUR BIO]"
+bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "
 location: "[YOUR CITY]"
+languages: "[YOUR LANGUAGES]"
 plays: drums, bass
 nowPlaying:
   title: Council Estate of Mind
