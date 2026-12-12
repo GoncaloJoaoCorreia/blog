@@ -1,0 +1,48 @@
+import { createServer } from 'node:http'
+import { readFile } from 'node:fs/promises'
+import { dirname, extname, join, normalize } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const dist = join(root, 'dist')
+const port = Number(process.env.PORT || 4173)
+
+const mimeTypes = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.xml': 'application/rss+xml; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+}
+
+createServer(async (req, res) => {
+  const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+  let filePath = normalize(join(dist, urlPath))
+  if (!filePath.startsWith(dist)) {
+    res.writeHead(403).end('forbidden')
+    return
+  }
+  if (urlPath.endsWith('/')) {
+    filePath = join(filePath, 'index.html')
+  }
+  try {
+    const data = await readFile(filePath)
+    res.writeHead(200, { 'content-type': mimeTypes[extname(filePath)] || 'application/octet-stream' })
+    res.end(data)
+  } catch {
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
+    res.end('not found')
+  }
+}).listen(port, () => {
+  console.log(`serving ${dist} at http://localhost:${port}`)
+})

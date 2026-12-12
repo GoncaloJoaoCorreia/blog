@@ -1,0 +1,7 @@
+email: "you@example.org"
+pgpFingerprint: "[YOUR KEY FINGERPRINT]"
+links:
+  git: "https://github.com/[YOUR-USER]"
+  mastodon: "https://mastodon.social/[@your-user]"
+  matrix: "https://matrix.to/#/[@your-user:matrix.org]"
+  rss: "/rss.xml"

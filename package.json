@@ -1,0 +1,19 @@
+{
+  "name": "blog-about",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal site and blog: About home page plus a Markdown blog, built to plain static files",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "build:drafts": "node src/build.mjs --drafts",
+    "serve": "node src/serve.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.4.1",
+    "marked-highlight": "^2.2.4",
+    "yaml": "^2.9.1"
+  }
+}

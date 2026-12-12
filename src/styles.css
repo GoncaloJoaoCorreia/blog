@@ -1,0 +1,44 @@
+:root {
+  --bg: #0C0D0C;
+  --panel: #121412;
+  --sidebar: #101210;
+  --code-bg: #141714;
+  --text: #E9E9E2;
+  --text-code: #C9CEC4;
+  --text-soft: #B4B9B0;
+  --muted: #9BA197;
+  --line: #262A26;
+  --line-strong: #5E665C;
+  --wave-idle: #3A403A;
+  --accent: #C6F432;
+  --accent-soft: color-mix(in srgb, var(--accent) 35%, #6F756C);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--text);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 1;
+  background: var(--bg);
+  padding: 8px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
