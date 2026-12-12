@@ -21,6 +21,7 @@ const content = {
   profile: readContent('profile'),
   contact: readContent('contact'),
   tracks: readContent('tracks'),
+  repos: readContent('repos'),
   ui: readContent('ui'),
 }
 

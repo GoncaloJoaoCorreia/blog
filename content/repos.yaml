@@ -1,0 +1,23 @@
+allReposUrl: "https://github.com/[YOUR-USER]"
+repos:
+  - name: "agent-packs"
+    url: "https://github.com/[YOUR-USER]/agent-packs"
+    description: "Collection of agentic harness tools designed for feature development"
+    language: "TypeScript"
+    languageColor: "#3178c6"
+    commits: 82
+    updated: "2 days ago"
+  - name: "postbox"
+    url: "https://github.com/[YOUR-USER]/postbox"
+    description: "Self-hosted parcel tracking: carrier auto-detection and a normalized timeline for every parcel"
+    language: "Kotlin"
+    languageColor: "#A97BFF"
+    commits: 43
+    updated: "yesterday"
+  - name: "allseer"
+    url: "https://github.com/[YOUR-USER]/allseer"
+    description: "Self-hosted downloader for any video streaming"
+    language: "Python"
+    languageColor: "#3572A5"
+    commits: 23
+    updated: "yesterday"
