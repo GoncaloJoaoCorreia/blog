@@ -1,5 +1,4 @@
 email: "you@example.org"
-pgpFingerprint: "[YOUR KEY FINGERPRINT]"
 links:
   git: "https://github.com/[YOUR-USER]"
   mastodon: "https://mastodon.social/[@your-user]"

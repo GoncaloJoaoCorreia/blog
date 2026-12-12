@@ -1,5 +1,5 @@
 import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { dirname, extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -32,7 +32,8 @@ createServer(async (req, res) => {
     res.writeHead(403).end('forbidden')
     return
   }
-  if (urlPath.endsWith('/')) {
+  const info = await stat(filePath).catch(() => null)
+  if (info?.isDirectory()) {
     filePath = join(filePath, 'index.html')
   }
   try {

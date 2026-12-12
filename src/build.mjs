@@ -6,7 +6,8 @@ import matter from 'gray-matter'
 import { marked } from 'marked'
 import { markedHighlight } from 'marked-highlight'
 import hljs from 'highlight.js/lib/common'
-import { aboutPage, blogEmptyPage, blogIndexRedirect, blogPage, esc, layout, rssFeed } from './templates.mjs'
+import katex from 'katex'
+import { aboutPage, blogEmptyPage, blogIndexRedirect, blogPage, esc, layout, redirectPage, rssFeed } from './templates.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -81,6 +82,106 @@ const resolveImage = (href, postDir) => {
 }
 
 let activePost = null
+let usedMath = false
+
+const calloutExtension = {
+  name: 'callout',
+  level: 'block',
+  start(src) {
+    const match = src.match(/^> \[![^\]]+\]/m)
+    return match ? match.index : undefined
+  },
+  tokenizer(src) {
+    const match = src.match(/^> \[!([^\]]+)\][ \t]*([^\n]*)\n((?:>[^\n]*(?:\n|$))+)/)
+    if (!match) return undefined
+    const inner = match[3].split('\n').map((line) => line.replace(/^>[ \t]?/, '')).join('\n')
+    return {
+      type: 'callout',
+      raw: match[0],
+      calloutType: match[1].toLowerCase(),
+      title: match[2],
+      titleTokens: this.lexer.inlineTokens(match[2]),
+      tokens: this.lexer.blockTokens(inner),
+    }
+  },
+  renderer(token) {
+    const title = token.title ? `<p class="callout-title">${this.parser.parseInline(token.titleTokens)}</p>` : ''
+    return `<aside class="callout callout-${esc(token.calloutType)}">${title}${this.parser.parse(token.tokens)}</aside>\n`
+  },
+}
+
+const highlightExtension = {
+  name: 'highlight',
+  level: 'inline',
+  start(src) {
+    const match = src.match(/==/)
+    return match ? match.index : undefined
+  },
+  tokenizer(src) {
+    const match = src.match(/^==([^=\n]+)==/)
+    if (!match) return undefined
+    return { type: 'highlight', raw: match[0], tokens: this.lexer.inlineTokens(match[1]) }
+  },
+  renderer(token) {
+    return `<mark>${this.parser.parseInline(token.tokens)}</mark>`
+  },
+}
+
+const footnoteRefExtension = {
+  name: 'footnoteRef',
+  level: 'inline',
+  start(src) {
+    const match = src.match(/\[\^/)
+    return match ? match.index : undefined
+  },
+  tokenizer(src) {
+    const match = src.match(/^\[\^([^\]]+)\]/)
+    if (!match) return undefined
+    return { type: 'footnoteRef', raw: match[0], id: match[1] }
+  },
+  renderer(token) {
+    const id = esc(token.id)
+    return `<sup class="footnote-ref"><a href="#fn-${id}" id="fnref-${id}">[${id}]</a></sup>`
+  },
+}
+
+const mathBlockExtension = {
+  name: 'mathBlock',
+  level: 'block',
+  start(src) {
+    const match = src.match(/\$\$/)
+    return match ? match.index : undefined
+  },
+  tokenizer(src) {
+    const match = src.match(/^\$\$([\s\S]+?)\$\$(?:\n+|$)/)
+    if (!match) return undefined
+    usedMath = true
+    return { type: 'mathBlock', raw: match[0], tex: match[1].trim() }
+  },
+  renderer(token) {
+    return `${katex.renderToString(token.tex, { displayMode: true, throwOnError: false })}\n`
+  },
+}
+
+const mathInlineExtension = {
+  name: 'mathInline',
+  level: 'inline',
+  start(src) {
+    const match = src.match(/\$/)
+    return match ? match.index : undefined
+  },
+  tokenizer(src) {
+    const match = src.match(/^\$([^\s$][^$\n]*?)\$/)
+    if (!match) return undefined
+    usedMath = true
+    return { type: 'mathInline', raw: match[0], tex: match[1] }
+  },
+  renderer(token) {
+    return katex.renderToString(token.tex, { displayMode: false, throwOnError: false })
+  },
+}
+
+marked.use({ extensions: [calloutExtension, highlightExtension, footnoteRefExtension, mathBlockExtension, mathInlineExtension] })
 
 marked.use(markedHighlight({
   highlight(code, lang) {
@@ -103,9 +204,35 @@ marked.use({
   },
 })
 
+const extractFootnotes = (body) => {
+  const definitions = new Map()
+  const cleaned = body.replace(/^\[\^([^\]]+)\]:[ \t]*(.+)$/gm, (_, id, text) => {
+    definitions.set(id, text)
+    return ''
+  })
+  return { cleaned, definitions }
+}
+
+const embedsToImages = (body) => body.replace(/!\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_, file, alt) => {
+  const name = file.trim()
+  if (!existsSync(join(assetsDir, name))) {
+    throw new Error(`${activePost.filePath}: embed not found in posts/assets/: ${name}`)
+  }
+  const altText = !alt || /^\d+$/.test(alt.trim()) ? name : alt.trim()
+  return `![${altText}](/assets/${name})`
+})
+
 const renderMarkdown = (post) => {
   activePost = post
-  return marked.parse(post.body)
+  const { cleaned, definitions } = extractFootnotes(post.body)
+  let html = marked.parse(embedsToImages(cleaned))
+  if (definitions.size > 0) {
+    const items = [...definitions.entries()]
+      .map(([id, text]) => `<li id="fn-${esc(id)}">${marked.parseInline(text)} <a class="footnote-back" href="#fnref-${esc(id)}">↩</a></li>`)
+      .join('\n')
+    html += `<section class="footnotes"><hr class="footnotes-sep"><ol>\n${items}\n</ol></section>\n`
+  }
+  return html
 }
 
 const allPosts = loadPosts()
@@ -118,6 +245,9 @@ posts.forEach((post, index) => {
   post.newer = posts[index - 1] || null
   post.older = posts[index + 1] || null
 })
+
+const blogHref = posts.length > 0 ? `/blog/${posts[0].slug}/` : '/blog/'
+const mathCss = usedMath
 
 const writePage = (path, html) => {
   mkdirSync(dirname(path), { recursive: true })
@@ -132,9 +262,14 @@ writePage(join(dist, 'index.html'), layout({
   description: content.profile.bio,
   page: 'about',
   showFooter: true,
+  container: true,
   content,
+  blogHref,
+  mathCss,
   body: aboutPage({ ...content, posts }),
 }))
+
+writePage(join(dist, 'about', 'index.html'), redirectPage('/', `${content.profile.name} — about`))
 
 if (posts.length > 0) {
   writePage(join(dist, 'blog', 'index.html'), blogIndexRedirect(posts[0]))
@@ -143,8 +278,10 @@ if (posts.length > 0) {
       title: `${post.title} — ${content.profile.name}`,
       description: post.standfirst || content.profile.bio,
       page: 'blog',
-      showFooter: false,
+      showFooter: true,
       content,
+      blogHref,
+      mathCss,
       body: blogPage({ ui: content.ui, posts, post }),
     }))
   }
@@ -153,8 +290,10 @@ if (posts.length > 0) {
     title: `${content.profile.name} — blog`,
     description: content.profile.bio,
     page: 'blog',
-    showFooter: false,
+    showFooter: true,
     content,
+    blogHref,
+    mathCss,
     body: blogEmptyPage({ ui: content.ui, posts }),
   }))
 }
@@ -167,6 +306,11 @@ cpSync(join(root, 'src', 'app.js'), join(dist, 'app.js'))
 mkdirSync(join(dist, 'assets'), { recursive: true })
 if (existsSync(join(root, 'assets', 'fonts'))) {
   cpSync(join(root, 'assets', 'fonts'), join(dist, 'assets', 'fonts'), { recursive: true })
+}
+if (mathCss) {
+  mkdirSync(join(dist, 'assets', 'katex'), { recursive: true })
+  cpSync(join(root, 'node_modules', 'katex', 'dist', 'katex.min.css'), join(dist, 'assets', 'katex', 'katex.min.css'))
+  cpSync(join(root, 'node_modules', 'katex', 'dist', 'fonts'), join(dist, 'assets', 'katex', 'fonts'), { recursive: true })
 }
 if (existsSync(assetsDir)) {
   cpSync(assetsDir, join(dist, 'assets'), {
