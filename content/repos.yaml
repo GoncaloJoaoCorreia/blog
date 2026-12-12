@@ -14,10 +14,10 @@ repos:
     languageColor: "#A97BFF"
     commits: 43
     updated: yesterday
-  - name: blog
-    url: https://github.com/GoncaloJoaoCorreia/blog
-    description: Personal page and blog
+  - name: blog-about
+    url: https://github.com/goncalo-capmo/blog-about
+    description: ""
     language: JavaScript
     languageColor: "#f1e05a"
-    commits: 39
+    commits: 28
     updated: today

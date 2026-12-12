@@ -1,13 +1,20 @@
 name: "[YOUR NAME]"
 siteUrl: https://[YOUR-DOMAIN]
-bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "
+bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+  quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+  consequat. "
 location:
-  - { name: EU, flag: eu }
-  - { name: Portugal, flag: pt }
-  - { name: Porto, flag: porto }
+  - name: EU
+    flag: eu
+  - name: Portugal
+    flag: pt
+  - name: Porto
+    flag: porto
 languages: "[YOUR LANGUAGES]"
 plays: drums, bass
 nowPlaying:
   title: Council Estate of Mind
   artist: CLOBBER
   year: 2024
+  url: https://open.spotify.com/track/1oTFBWMBnqJzxNZKmav3aZ
