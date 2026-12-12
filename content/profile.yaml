@@ -1,9 +1,9 @@
 name: "[YOUR NAME]"
-siteUrl: "https://[YOUR-DOMAIN]"
+siteUrl: https://[YOUR-DOMAIN]
 bio: "[YOUR BIO]"
 location: "[YOUR CITY]"
-plays: "drums, bass"
+plays: drums, bass
 nowPlaying:
-  title: "vhs dreams"
-  artist: "acid rain"
-  year: 2026
+  title: Council Estate of Mind
+  artist: CLOBBER
+  year: 2024
