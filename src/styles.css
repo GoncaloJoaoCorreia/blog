@@ -266,6 +266,26 @@ header nav a[aria-current="page"] {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 13px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.loc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loc .sep {
+  color: var(--muted);
+}
+
+svg.flag {
+  display: block;
+  height: 12px;
+  width: auto;
+  border-radius: 2px;
 }
 
 .now-playing {

@@ -72,9 +72,41 @@ const nowPlayingStrip = ({ ui, nowPlaying }) => {
 </div>`
 }
 
+const gyronny = (() => {
+  const cx = 15
+  const cy = 10
+  const pts = [[0, 0], [15, 0], [30, 0], [30, 10], [30, 20], [15, 20], [0, 20], [0, 10]]
+  let out = '<rect width="30" height="20" fill="#046A38"/>'
+  for (let k = 0; k < 8; k += 1) {
+    out += `<polygon points="${cx},${cy} ${pts[k]} ${pts[(k + 1) % 8]}" fill="${k % 2 ? '#046A38' : '#fff'}"/>`
+  }
+  return out
+})()
+
+const star = '<path id="flag-star" d="M0,-2 L0.59,-0.62 L2,-0.62 L0.9,0.24 L1.18,1.62 L0,0.8 L-1.18,1.62 L-0.9,0.24 L-2,-0.62 L-0.59,-0.62 Z" transform="translate(15,4.5)"/>'
+const starRing = Array.from({ length: 11 }, (_, k) => `<use href="#flag-star" transform="rotate(${(k + 1) * 30} 15 10)"/>`).join('')
+
+const flagDefs = {
+  eu: `<g id="flag-eu"><rect width="30" height="20" rx="2" fill="#003399"/><g fill="#FFCC00">${star}${starRing}</g></g>`,
+  pt: `<g id="flag-pt"><rect width="30" height="20" fill="#FF0000"/><rect width="12" height="20" fill="#006600"/><circle cx="12" cy="10" r="4" fill="#FFFF00" stroke="#000" stroke-width="0.6"/></g>`,
+  porto: `<g id="flag-porto">${gyronny}</g>`,
+}
+
+const flagDefsSvg = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.values(flagDefs).join('')}</defs></svg>`
+
+const locationCell = (location) => {
+  if (!Array.isArray(location)) return esc(location)
+  const label = location.map((entry) => esc(entry.name)).join(' › ')
+  const items = location.map((entry) => flagDefs[entry.flag]
+    ? `<svg class="flag" viewBox="0 0 30 20"><use href="#flag-${esc(entry.flag)}"/></svg>`
+    : esc(entry.name))
+  return `<span class="loc" role="img" aria-label="${label}">${items.join('<span class="sep" aria-hidden="true">›</span>')}</span>`
+}
+
 const identityCard = ({ ui, profile }) => `<aside class="identity-card">
+${flagDefsSvg}
 <dl>
-<div class="id-row"><dt>${esc(ui.locationLabel)}</dt><dd>${esc(profile.location)}</dd></div>
+<div class="id-row"><dt>${esc(ui.locationLabel)}</dt><dd>${locationCell(profile.location)}</dd></div>
 <div class="id-row"><dt>${esc(ui.languagesLabel)}</dt><dd>${esc(profile.languages)}</dd></div>
 <div class="id-row"><dt>${esc(ui.playsLabel)}</dt><dd>${esc(profile.plays)}</dd></div>
 </dl>
