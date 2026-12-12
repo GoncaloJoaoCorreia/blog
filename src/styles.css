@@ -161,7 +161,7 @@ header nav a[aria-current="page"] {
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 56px;
-  padding-bottom: 80px;
+  padding-bottom: 40px;
 }
 
 .intro-text {

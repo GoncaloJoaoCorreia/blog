@@ -22,7 +22,7 @@ const footer = ({ ui, contact }) => `
 <footer id="contact">
 <div class="footer-inner">
 <div class="footer-top">
-<span class="footer-say">${esc(ui.footerHeading)}<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></span>
+<span class="footer-say">${esc(ui.footerHeading)}${contact.email ? `<a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>` : ''}</span>
 <nav aria-label="social">
 ${Object.entries(contact.links).map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join('\n')}
 </nav>
