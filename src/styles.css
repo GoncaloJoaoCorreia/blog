@@ -347,10 +347,18 @@ header nav a[aria-current="page"] {
   flex: none;
   width: 3px;
   background: var(--wave-idle);
+  transform-origin: bottom;
 }
 
-.wave-bar.wave-accent {
-  background: var(--accent);
+@media (prefers-reduced-motion: no-preference) {
+  .waveform:not(.wave-article) .wave-bar {
+    animation: wave-wiggle 3s ease-in-out infinite;
+  }
+}
+
+@keyframes wave-wiggle {
+  0%, 100% { transform: scaleY(0.85); }
+  50% { transform: scaleY(1); }
 }
 
 .wave-article {

@@ -23,6 +23,29 @@ if (nowPlaying) {
   nowPlaying.addEventListener('focusout', stopMarquee)
 }
 
+const waveform = document.querySelector('.waveform:not(.wave-article)')
+if (waveform) {
+  const buildWave = () => {
+    const n = Math.max(24, Math.min(240, Math.floor(waveform.clientWidth / 7)))
+    const bars = []
+    for (let i = 0; i < n; i += 1) {
+      const t = (i + 0.5) / n
+      const height = 4 + Math.round(Math.abs(Math.sin(t * 90 * 0.61) * Math.sin(t * 90 * 0.17)) * 42)
+      const glow = Math.pow(Math.max(0, Math.cos((t - 0.5) * Math.PI * 1.3)), 1.2)
+      const hash = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1
+      const color = `color-mix(in srgb, var(--accent) ${Math.round(glow * 100)}%, var(--wave-idle))`
+      bars.push(`<span class="wave-bar" style="height:${height}px;background:${color};animation-duration:${(2.5 + hash * 2.5).toFixed(2)}s;animation-delay:${(-hash * 5).toFixed(2)}s"></span>`)
+    }
+    waveform.innerHTML = bars.join('')
+  }
+  let waveTimer
+  window.addEventListener('resize', () => {
+    clearTimeout(waveTimer)
+    waveTimer = setTimeout(buildWave, 150)
+  })
+  buildWave()
+}
+
 const storageKey = 'blog-sidebar-collapsed'
 
 const readStoredCollapsed = () => {
