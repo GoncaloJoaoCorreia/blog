@@ -627,6 +627,7 @@ header nav a[aria-current="page"] {
 }
 
 .repo-updated {
+  margin-left: auto;
   color: var(--muted);
 }
 
