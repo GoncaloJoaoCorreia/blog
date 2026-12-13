@@ -12,11 +12,15 @@ export const esc = (value) => String(value)
 
 const xmlEsc = (value) => esc(value).replaceAll("'", '&apos;')
 
-const header = ({ ui, page, blogHref }) => {
+const header = ({ ui, profile, page, blogHref }) => {
   const links = page === 'about'
     ? `<a href="/" aria-current="page">${esc(ui.navAbout)}</a><a href="${esc(blogHref)}">${esc(ui.navBlog)}</a>`
     : `<a href="/">${esc(ui.navAbout)}</a><a href="${esc(blogHref)}" aria-current="page">${esc(ui.navBlog)}</a>`
   return `<header>
+<span class="brand">
+<span class="brand-mark" aria-hidden="true">Ⓐ</span>
+<a href="/">${esc(profile.brand)}</a>
+</span>
 <nav aria-label="main">
 ${links}
 </nav>

@@ -128,7 +128,27 @@ img {
 }
 
 header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.brand-mark {
+  color: var(--accent);
+  font-size: 20px;
+  line-height: 1;
 }
 
 header nav {
@@ -145,7 +165,7 @@ header nav {
   padding: 0;
 }
 
-body:not([data-page="about"]) header nav {
+body:not([data-page="about"]) header {
   max-width: 1120px;
   margin: 0 auto;
   padding-left: clamp(20px, 5vw, 80px);
