@@ -1157,6 +1157,25 @@ article h1 {
   visibility: hidden;
 }
 
+.license {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.license .cc0-mark {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+  margin-right: 2px;
+}
+
+.license .cc0-mark:last-of-type {
+  margin-right: 6px;
+}
+
 .no-posts {
   padding: 48px clamp(20px, 5vw, 64px);
   font-family: var(--font-mono);
