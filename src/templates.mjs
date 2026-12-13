@@ -145,7 +145,7 @@ const reposSection = ({ ui, repos }) => {
   return `<section id="repos" class="repos">
 <div class="section-head"><h2>${esc(ui.activeRepos)}</h2>${allLink}</div>
 <ul class="repo-grid">
-${list.map((repo) => `<li><a class="repo-card" href="${esc(repo.url)}"><span class="repo-head">${githubIcon}<span class="repo-name">${esc(repo.name)}</span><span class="repo-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">${esc(repo.description)}</span><span class="repo-foot"><span class="repo-meta"><span class="lang-dot" style="background:${esc(repo.languageColor)}"></span><span>${esc(repo.language)}</span><span class="repo-commits">${repo.commits} ${esc(ui.commitsUnit)}</span></span><span class="repo-updated">${esc(ui.updatedPrefix)} ${esc(repo.updated)}</span></span></a></li>`).join('\n')}
+${list.map((repo) => `<li><a class="repo-card" href="${esc(repo.url)}"><span class="repo-head">${githubIcon}<span class="repo-name">${esc(repo.name)}</span><span class="repo-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">${esc(repo.description)}</span><span class="repo-foot"><span class="lang-dot" style="background:${esc(repo.languageColor)}"></span><span>${esc(repo.language)}</span><span class="repo-updated">${esc(repo.updated)}</span></span></a></li>`).join('\n')}
 </ul>
 </section>`
 }
