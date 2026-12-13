@@ -1,9 +1,6 @@
-name: "[YOUR NAME]"
-siteUrl: https://[YOUR-DOMAIN]
-bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-  tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-  quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-  consequat. "
+name: "Gonçalo"
+siteUrl: https://goncalo.statichost.page
+bio: "I'm an engineer, musician, and all-around maker of things. This is my space where I write about whatever's on my mind, following absolutely no schedule at all."
 location:
   - name: EU
     flag: eu
@@ -11,8 +8,8 @@ location:
     flag: pt
   - name: Porto
     flag: porto
-languages: "[YOUR LANGUAGES]"
-plays: drums, bass
+languages: "kotlin, rust, swift"
+plays: "bass, drums"
 nowPlaying:
   title: Council Estate of Mind
   artist: CLOBBER
