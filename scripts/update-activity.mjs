@@ -78,7 +78,8 @@ const updateRepos = async () => {
     return false
   }
   const since = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10)
-  const query = encodeURIComponent(`author:${username} committer-date:>=${since}`)
+  const selfRepo = process.env.GITHUB_REPOSITORY || ''
+  const query = encodeURIComponent(`author:${username} committer-date:>=${since}${selfRepo ? ` -repo:${selfRepo}` : ''}`)
   const counts = new Map()
   for (let page = 1; page <= 10; page += 1) {
     const data = await ghGet(`https://api.github.com/search/commits?q=${query}&per_page=100&page=${page}`)
