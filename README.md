@@ -46,4 +46,4 @@ Deploys on every push to `main` through [`trigger-build.yml`](.github/workflows/
 ## License
 All code in this repo is released to the public domain under the [Unlicense](https://unlicense.org).
 
-Articles and all written content is marked [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Articles and all content is marked [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) unless otherwise specified.

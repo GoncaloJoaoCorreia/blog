@@ -308,6 +308,9 @@ mkdirSync(join(dist, 'assets'), { recursive: true })
 if (existsSync(join(root, 'assets', 'fonts'))) {
   cpSync(join(root, 'assets', 'fonts'), join(dist, 'assets', 'fonts'), { recursive: true })
 }
+if (existsSync(join(root, 'assets', 'flags'))) {
+  cpSync(join(root, 'assets', 'flags'), join(dist, 'assets', 'flags'), { recursive: true })
+}
 if (mathCss) {
   mkdirSync(join(dist, 'assets', 'katex'), { recursive: true })
   cpSync(join(root, 'node_modules', 'katex', 'dist', 'katex.min.css'), join(dist, 'assets', 'katex', 'katex.min.css'))

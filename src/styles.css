@@ -281,7 +281,7 @@ header nav a[aria-current="page"] {
   color: var(--muted);
 }
 
-svg.flag {
+.flag {
   display: block;
   height: 12px;
   width: auto;
