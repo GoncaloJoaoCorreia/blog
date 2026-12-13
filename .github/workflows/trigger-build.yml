@@ -1,0 +1,21 @@
+name: Trigger statichost build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  trigger-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger statichost.eu build
+        run: |
+          curl -fsS --retry 2 -X POST \
+            -H "Authorization: Bearer ${{ secrets.STATICHOST_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            https://builder.statichost.eu/goncalo
