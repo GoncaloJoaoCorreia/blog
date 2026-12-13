@@ -85,6 +85,7 @@ const updateRepos = async () => {
     const data = await ghGet(`https://api.github.com/search/commits?q=${query}&per_page=100&page=${page}`)
     if (!data?.items?.length) break
     for (const item of data.items) {
+      if (item.repository.private) continue
       const name = item.repository.full_name
       counts.set(name, (counts.get(name) || 0) + 1)
     }

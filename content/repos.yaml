@@ -9,15 +9,15 @@ repos:
     updated: 2 days ago
   - name: postbox
     url: https://github.com/GoncaloJoaoCorreia/postbox
-    description: ""
+    description: Self-hosted parcel tracking with built-in MCP server.
     language: Kotlin
     languageColor: "#A97BFF"
     commits: 43
     updated: yesterday
-  - name: blog-about
-    url: https://github.com/goncalo-capmo/blog-about
-    description: ""
-    language: JavaScript
-    languageColor: "#f1e05a"
-    commits: 28
-    updated: today
+  - name: micstream
+    url: https://github.com/GoncaloJoaoCorreia/micstream
+    description: Microphone over LAN streaming
+    language: Rust
+    languageColor: "#dea584"
+    commits: 10
+    updated: 75 days ago
