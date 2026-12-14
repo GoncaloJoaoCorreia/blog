@@ -41,8 +41,14 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': mimeTypes[extname(filePath)] || 'application/octet-stream' })
     res.end(data)
   } catch {
-    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
-    res.end('not found')
+    const notFound = await readFile(join(dist, '404.html')).catch(() => null)
+    if (notFound) {
+      res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' })
+      res.end(notFound)
+    } else {
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' })
+      res.end('not found')
+    }
   }
 }).listen(port, () => {
   console.log(`serving ${dist} at http://localhost:${port}`)

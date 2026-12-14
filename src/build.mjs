@@ -7,7 +7,7 @@ import { marked } from 'marked'
 import { markedHighlight } from 'marked-highlight'
 import hljs from 'highlight.js/lib/common'
 import katex from 'katex'
-import { aboutPage, blogEmptyPage, blogPage, esc, layout, rssFeed } from './templates.mjs'
+import { aboutPage, blogEmptyPage, blogPage, esc, layout, notFoundPage, rssFeed } from './templates.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -411,7 +411,9 @@ const allPosts = loadPosts()
 const posts = includeDrafts ? allPosts : allPosts.filter((post) => !post.draft)
 
 for (const post of posts) {
+  usedMath = false
   post.html = renderMarkdown(post)
+  post.usedMath = usedMath
 }
 posts.forEach((post, index) => {
   post.newer = posts[index - 1] || null
@@ -419,7 +421,7 @@ posts.forEach((post, index) => {
 })
 
 const blogHref = posts.length > 0 ? `/blog/${posts[0].slug}/` : '/blog/'
-const mathCss = usedMath
+const anyMath = posts.some((post) => post.usedMath)
 
 const writePage = (path, html) => {
   mkdirSync(dirname(path), { recursive: true })
@@ -437,13 +439,25 @@ const aboutHtml = layout({
   container: true,
   content,
   blogHref,
-  mathCss,
+  mathCss: false,
   canonical: '/',
   body: aboutPage({ ...content, posts }),
 })
 
 writePage(join(dist, 'index.html'), aboutHtml)
 writePage(join(dist, 'about', 'index.html'), aboutHtml)
+
+writePage(join(dist, '404.html'), layout({
+  title: `404 — ${content.profile.name}`,
+  description: content.profile.bio,
+  page: '404',
+  showFooter: true,
+  container: true,
+  content,
+  blogHref,
+  mathCss: false,
+  body: notFoundPage({ ui: content.ui, blogHref }),
+}))
 
 const postHtml = (post, canonical) => layout({
   title: `${post.title} — ${content.profile.name}`,
@@ -452,7 +466,7 @@ const postHtml = (post, canonical) => layout({
   showFooter: true,
   content,
   blogHref,
-  mathCss,
+  mathCss: post.usedMath,
   canonical,
   body: blogPage({ ui: content.ui, posts, post }),
 })
@@ -470,7 +484,7 @@ if (posts.length > 0) {
     showFooter: true,
     content,
     blogHref,
-    mathCss,
+    mathCss: false,
     body: blogEmptyPage({ ui: content.ui, posts }),
   }))
 }
@@ -487,7 +501,10 @@ if (existsSync(join(root, 'assets', 'fonts'))) {
 if (existsSync(join(root, 'assets', 'flags'))) {
   cpSync(join(root, 'assets', 'flags'), join(dist, 'assets', 'flags'), { recursive: true })
 }
-if (mathCss) {
+if (existsSync(join(root, 'assets', 'favicon.svg'))) {
+  cpSync(join(root, 'assets', 'favicon.svg'), join(dist, 'assets', 'favicon.svg'))
+}
+if (anyMath) {
   mkdirSync(join(dist, 'assets', 'katex'), { recursive: true })
   cpSync(join(root, 'node_modules', 'katex', 'dist', 'katex.min.css'), join(dist, 'assets', 'katex', 'katex.min.css'))
   cpSync(join(root, 'node_modules', 'katex', 'dist', 'fonts'), join(dist, 'assets', 'katex', 'fonts'), { recursive: true })

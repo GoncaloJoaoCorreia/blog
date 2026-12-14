@@ -64,6 +64,7 @@ export const layout = ({ title, description, page, showFooter, container, conten
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
@@ -211,6 +212,19 @@ ${latestWriting({ ui, posts })}
 </main>
 `
 }
+
+export const notFoundPage = ({ ui, blogHref }) => `
+<main id="main">
+<p class="prompt">${esc(ui.notFoundPrompt)}</p>
+<section class="intro">
+<div class="intro-text">
+<h1>${esc(ui.notFoundTitle)}</h1>
+<p class="bio">${esc(ui.notFoundBody)}</p>
+<p class="cta"><a class="btn btn-primary" href="/">${esc(ui.goHome)}</a><a class="btn" href="${esc(blogHref)}">${esc(ui.readBlog)}</a></p>
+</div>
+</section>
+</main>
+`
 
 const sidebar = ({ ui, posts, currentSlug }) => {
   const folders = [...new Set(posts.map((post) => post.folder))]
