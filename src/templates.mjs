@@ -17,6 +17,7 @@ const header = ({ ui, profile, page, blogHref }) => {
     ? `<a href="/" aria-current="page">${esc(ui.navAbout)}</a><a href="${esc(blogHref)}">${esc(ui.navBlog)}</a>`
     : `<a href="/">${esc(ui.navAbout)}</a><a href="${esc(blogHref)}" aria-current="page">${esc(ui.navBlog)}</a>`
   return `<header>
+<div class="header-inner">
 <span class="brand">
 <span class="brand-mark" aria-hidden="true">Ⓐ</span>
 <a href="/">${esc(profile.brand)}</a>
@@ -24,6 +25,7 @@ const header = ({ ui, profile, page, blogHref }) => {
 <nav aria-label="main">
 ${links}
 </nav>
+</div>
 </header>
 `
 }

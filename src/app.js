@@ -137,3 +137,78 @@ if (sidebar) {
     }
   })
 }
+
+const timelines = document.querySelectorAll('[data-timeline]')
+
+for (const timeline of timelines) {
+  const scope = timeline.closest('.body') || timeline
+  const events = [...scope.querySelectorAll('[data-tl-event]')]
+  if (!events.length) continue
+  const bar = timeline.querySelector('[data-tl-bar]')
+  const markers = [...timeline.querySelectorAll('[data-tl-goto]')]
+  const yearEls = [...timeline.querySelectorAll('.tl-year')]
+  const countEls = [...timeline.querySelectorAll('.tl-count')]
+  const titleEls = [...timeline.querySelectorAll('.tl-current-title')]
+  const prevButtons = [...timeline.querySelectorAll('[data-tl-prev], [data-tl-bar-prev]')]
+  const nextButtons = [...timeline.querySelectorAll('[data-tl-next], [data-tl-bar-next]')]
+  const order = markers.map((marker) => Number(marker.dataset.tlGoto))
+  let active = -1
+  let suppressUntil = 0
+
+  const setActive = (index, scroll = false) => {
+    active = Math.max(0, Math.min(events.length - 1, index))
+    const rank = order.indexOf(active)
+    events.forEach((event, i) => event.classList.toggle('is-active', i === active))
+    markers.forEach((marker) => {
+      const isActive = Number(marker.dataset.tlGoto) === active
+      marker.classList.toggle('is-active', isActive)
+      if (isActive) {
+        marker.setAttribute('aria-current', 'true')
+      } else {
+        marker.removeAttribute('aria-current')
+      }
+    })
+    const current = events[active]
+    const format = String(countEls[0]?.dataset.tlCountFormat || '')
+    yearEls.forEach((el) => { el.textContent = current.dataset.tlYear })
+    titleEls.forEach((el) => { el.textContent = current.dataset.tlTitle })
+    countEls.forEach((el) => {
+      el.textContent = format.replace('{n}', String(rank + 1)).replace('{m}', String(events.length))
+    })
+    prevButtons.forEach((button) => { button.disabled = rank === 0 })
+    nextButtons.forEach((button) => { button.disabled = rank === order.length - 1 })
+    if (scroll) {
+      suppressUntil = Date.now() + 800
+      current.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' })
+    }
+  }
+
+  const updateFromViewport = () => {
+    if (bar) {
+      const stripPast = timeline.getBoundingClientRect().top <= 0
+      const eventsRemain = events[events.length - 1].getBoundingClientRect().bottom > 0
+      bar.classList.toggle('is-visible', stripPast && eventsRemain)
+    }
+    if (Date.now() < suppressUntil) return
+    const line = window.innerHeight * 0.4
+    let index = 0
+    events.forEach((event, i) => {
+      if (event.getBoundingClientRect().top <= line) index = i
+    })
+    const doc = document.documentElement
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 80) {
+      index = events.length - 1
+    } else if (window.scrollY <= 80) {
+      index = order[0]
+    }
+    setActive(index)
+  }
+  window.addEventListener('scroll', updateFromViewport, { passive: true })
+
+  prevButtons.forEach((button) => button.addEventListener('click', () => setActive(order[(order.indexOf(active) + order.length - 1) % order.length], true)))
+  nextButtons.forEach((button) => button.addEventListener('click', () => setActive(order[(order.indexOf(active) + 1) % order.length], true)))
+  markers.forEach((marker) => marker.addEventListener('click', () => setActive(Number(marker.dataset.tlGoto), true)))
+
+  setActive(order[0])
+  updateFromViewport()
+}

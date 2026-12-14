@@ -25,7 +25,7 @@ Image assets should be placed in the `posts/assets` folder, which gets copied to
 > [!NOTE]
 > Articles marked as drafts are not published.
 
-Articles are rendered to HTML using [marked]( https://marked.js.org) + [marked-highlight](https://github.com/markedjs/marked-highlight) + [KaTeX](https://katex.org). Custom marked extensions used to support certain Obsidian-style elements: callout blocks, highlights, footnotes, and math.
+Articles are rendered to HTML using [marked]( https://marked.js.org) + [marked-highlight](https://github.com/markedjs/marked-highlight) + [KaTeX](https://katex.org). Custom marked extensions used to support certain Obsidian-style elements: callout blocks, highlights, footnotes, math, and timelines. A `:::timeline` block (optional `range: [minYear, maxYear]`) renders an interactive ruler strip; any heading suffixed with `[timeline:YYYY-MM]` becomes an event on it, with the heading's body as the event content.
 
 ## Dynamic content
 [`update-activity.js`](./scripts/update-activity.mjs) updates the "now playing" and "active repos" sections by querying the Github and Spotify APIs.
