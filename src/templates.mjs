@@ -131,7 +131,20 @@ const waveBar = (i, n) => {
   return `<span class="wave-bar" style="height:${height}px;background:${color};animation-duration:${(2.5 + hash * 2.5).toFixed(2)}s;animation-delay:${(-hash * 5).toFixed(2)}s"></span>`
 }
 
-const aboutWaveform = () => `<div class="waveform" aria-hidden="true">${Array.from({ length: 90 }, (_, i) => waveBar(i, 90)).join('')}</div>`
+const waveScript = `<script>
+window.__buildWaveform = (() => {
+  const waveBar = ${waveBar.toString()}
+  return () => {
+    const waveform = document.querySelector('.waveform:not(.wave-article)')
+    if (!waveform) return
+    const n = Math.max(24, Math.min(240, Math.floor(waveform.clientWidth / 7)))
+    waveform.innerHTML = Array.from({ length: n }, (_, i) => waveBar(i, n)).join('')
+  }
+})()
+window.__buildWaveform()
+</script>`
+
+const aboutWaveform = () => `<div class="waveform" aria-hidden="true">${Array.from({ length: 90 }, (_, i) => waveBar(i, 90)).join('')}</div>${waveScript}`
 
 const articleWaveform = () => {
   const bars = []
