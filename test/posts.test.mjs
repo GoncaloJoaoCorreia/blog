@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { loadPosts } from '../src/posts.mjs'
+
+const writePost = (dir, folder, name, frontmatter) => {
+  mkdirSync(join(dir, folder), { recursive: true })
+  writeFileSync(join(dir, folder, name), `---\n${frontmatter}---\n\nBody.\n`)
+}
+
+const makeFixture = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'blog-about-posts-'))
+  mkdirSync(join(dir, 'assets'), { recursive: true })
+  writeFileSync(join(dir, 'assets', 'ignored.md'), '---\ntitle: Ignored\ndate: 2026-01-01\n---\n')
+  writePost(dir, 'alpha', 'older.md', 'title: Older post\ndate: 2025-01-02\n')
+  writePost(dir, 'alpha', 'middle.md', 'title: Middle post\ndate: 2026-01-15\nstandfirst: Middle standfirst\n')
+  writePost(dir, 'beta', 'newer.md', 'title: Newer post\ndate: 2026-03-04\nstandfirst: Newer standfirst\nsoundtrack: some track\ndraft: true\nreadingTime: 4\n')
+  return dir
+}
+
+const makeErrorFixture = (frontmatter) => {
+  const dir = mkdtempSync(join(tmpdir(), 'blog-about-posts-err-'))
+  writePost(dir, 'cat', 'bad.md', frontmatter)
+  return dir
+}
+
+test('loadPosts sorts posts by date descending and maps slug and folder', () => {
+  const posts = loadPosts(makeFixture())
+  assert.deepStrictEqual(posts.map((p) => p.slug), ['newer', 'middle', 'older'])
+  assert.deepStrictEqual(posts.map((p) => p.folder), ['beta', 'alpha', 'alpha'])
+  assert.deepStrictEqual(posts.map((p) => p.date), ['2026-03-04', '2026-01-15', '2025-01-02'])
+})
+
+test('loadPosts applies defaults for optional frontmatter', () => {
+  const posts = loadPosts(makeFixture())
+  const older = posts.find((p) => p.slug === 'older')
+  assert.strictEqual(older.standfirst, '')
+  assert.strictEqual(older.soundtrack, null)
+  assert.strictEqual(older.readingTime, null)
+  assert.strictEqual(older.draft, false)
+})
+
+test('loadPosts preserves standfirst, soundtrack, draft and readingTime', () => {
+  const posts = loadPosts(makeFixture())
+  const newer = posts.find((p) => p.slug === 'newer')
+  assert.strictEqual(newer.standfirst, 'Newer standfirst')
+  assert.strictEqual(newer.soundtrack, 'some track')
+  assert.strictEqual(newer.draft, true)
+  assert.strictEqual(newer.readingTime, 4)
+})
+
+test('loadPosts skips the assets directory', () => {
+  const posts = loadPosts(makeFixture())
+  assert.strictEqual(posts.length, 3)
+  assert.ok(posts.every((p) => p.folder !== 'assets'))
+})
+
+test('loadPosts returns an empty array for a missing directory', () => {
+  assert.deepStrictEqual(loadPosts(join(tmpdir(), 'blog-about-no-such-dir')), [])
+})
+
+test('loadPosts throws when title is missing', () => {
+  assert.throws(() => loadPosts(makeErrorFixture('date: 2026-01-01\n')), /frontmatter "title" is required/)
+})
+
+test('loadPosts throws when date is missing', () => {
+  assert.throws(() => loadPosts(makeErrorFixture('title: No date\n')), /frontmatter "date" is required/)
+})
+
+test('loadPosts throws for readingTime 0', () => {
+  assert.throws(() => loadPosts(makeErrorFixture('title: X\ndate: 2026-01-01\nreadingTime: 0\n')), /readingTime/)
+})
+
+test('loadPosts throws for a non-integer readingTime', () => {
+  assert.throws(() => loadPosts(makeErrorFixture('title: X\ndate: 2026-01-01\nreadingTime: 2.5\n')), /readingTime/)
+})
+
+test('loadPosts throws for an invalid date', () => {
+  assert.throws(() => loadPosts(makeErrorFixture('title: X\ndate: not a date\n')), /invalid date/)
+})
