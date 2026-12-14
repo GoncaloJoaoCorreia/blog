@@ -80,3 +80,10 @@ test('loadPosts throws for a non-integer readingTime', () => {
 test('loadPosts throws for an invalid date', () => {
   assert.throws(() => loadPosts(makeErrorFixture('title: X\ndate: not a date\n')), /invalid date/)
 })
+
+test('loadPosts throws on duplicate slugs across folders', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'blog-about-posts-dup-'))
+  writePost(dir, 'alpha', 'same.md', 'title: First\ndate: 2026-01-01\n')
+  writePost(dir, 'beta', 'same.md', 'title: Second\ndate: 2026-01-02\n')
+  assert.throws(() => loadPosts(dir), /duplicate post slug "same"/)
+})

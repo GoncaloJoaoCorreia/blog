@@ -13,11 +13,17 @@ const normalizeDate = (value, filePath) => {
 export const loadPosts = (postsDir) => {
   if (!existsSync(postsDir)) return []
   const posts = []
+  const seenSlugs = new Map()
   for (const entry of readdirSync(postsDir, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name === 'assets') continue
     for (const file of readdirSync(join(postsDir, entry.name))) {
       if (!file.endsWith('.md')) continue
       const filePath = join(postsDir, entry.name, file)
+      const slug = file.slice(0, -3)
+      if (seenSlugs.has(slug)) {
+        throw new Error(`${filePath}: duplicate post slug "${slug}" (already used by ${seenSlugs.get(slug)})`)
+      }
+      seenSlugs.set(slug, filePath)
       const { data, content: body } = matter(readFileSync(filePath, 'utf8'))
       if (!data.title || typeof data.title !== 'string') {
         throw new Error(`${filePath}: frontmatter "title" is required`)
@@ -29,7 +35,7 @@ export const loadPosts = (postsDir) => {
         throw new Error(`${filePath}: frontmatter "readingTime" must be a positive integer`)
       }
       posts.push({
-        slug: file.slice(0, -3),
+        slug,
         folder: entry.name,
         title: data.title,
         date: normalizeDate(data.date, filePath),
