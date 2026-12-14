@@ -278,11 +278,14 @@ ${sidebar({ ui, posts, currentSlug: null })}
 `
 
 export const rssFeed = ({ profile, posts }) => `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>${xmlEsc(profile.name)}</title>
 <link>${xmlEsc(profile.siteUrl)}</link>
 <description>${xmlEsc(profile.bio)}</description>
+<language>en</language>
+<atom:link href="${xmlEsc(profile.siteUrl)}/rss.xml" rel="self" type="application/rss+xml" />
+<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${posts.map((post) => `<item>
 <title>${xmlEsc(post.title)}</title>
 <link>${xmlEsc(profile.siteUrl)}/blog/${esc(post.slug)}/</link>
