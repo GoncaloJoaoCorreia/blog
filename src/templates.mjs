@@ -7,18 +7,23 @@ export { esc }
 
 const flagsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'flags')
 
+const flagDimsCache = new Map()
+
 const flagDims = (id) => {
+  if (flagDimsCache.has(id)) return flagDimsCache.get(id)
+  let dims = 'height="12"'
   try {
     const svg = readFileSync(join(flagsDir, `${id}.svg`), 'utf8').slice(0, 400)
     const w = Number(/width="([0-9.]+)"/.exec(svg)?.[1])
     const h = Number(/height="([0-9.]+)"/.exec(svg)?.[1])
     if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
-      return `width="${Math.round((w / h) * 12 * 100) / 100}" height="12"`
+      dims = `width="${Math.round((w / h) * 12 * 100) / 100}" height="12"`
     }
   } catch {
     // unreadable svg: fall back to height only
   }
-  return 'height="12"'
+  flagDimsCache.set(id, dims)
+  return dims
 }
 
 const xmlEsc = (value) => esc(value).replaceAll("'", '&apos;')
