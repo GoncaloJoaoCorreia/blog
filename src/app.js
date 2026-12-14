@@ -1,32 +1,8 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-const fadeIn = () => {
-  if (reducedMotion.matches) return
+if (!document.startViewTransition && !reducedMotion.matches) {
   document.body.classList.add('page-enter')
 }
-
-fadeIn()
-
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) fadeIn()
-})
-
-document.addEventListener('click', (event) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  if (document.body.classList.contains('page-leave')) return
-  const link = event.target.closest('a[href]')
-  if (!link || link.target || link.download) return
-  const url = new URL(link.href, location.href)
-  if (url.origin !== location.origin) return
-  if (url.pathname === location.pathname && url.search === location.search) return
-  event.preventDefault()
-  if (reducedMotion.matches) {
-    location.href = url.href
-    return
-  }
-  document.body.classList.add('page-leave')
-  setTimeout(() => { location.href = url.href }, 180)
-})
 
 const nowPlaying = document.querySelector('[data-now-playing]')
 if (nowPlaying) {

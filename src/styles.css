@@ -3,7 +3,7 @@
   src: url('/assets/fonts/space-grotesk-var.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   src: url('/assets/fonts/ibm-plex-sans-var.woff2') format('woff2');
   font-weight: 400 500;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
@@ -19,7 +19,7 @@
   src: url('/assets/fonts/ibm-plex-mono-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
@@ -27,7 +27,7 @@
   src: url('/assets/fonts/ibm-plex-mono-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 
 :root {
@@ -1572,13 +1572,21 @@ article h1 {
   }
 }
 
+@view-transition {
+  navigation: auto;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .page-enter {
-    animation: vt-in 250ms ease-out both;
+  ::view-transition-old(root) {
+    animation: vt-out 180ms ease-in both;
   }
 
-  .page-leave {
-    animation: vt-out 180ms ease-in both;
+  ::view-transition-new(root) {
+    animation: vt-in 320ms ease-out both;
+  }
+
+  .page-enter {
+    animation: vt-in 250ms ease-out both;
   }
 }
 
