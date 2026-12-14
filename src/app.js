@@ -8,19 +8,21 @@ const nowPlaying = document.querySelector('[data-now-playing]')
 if (nowPlaying) {
   const track = nowPlaying.querySelector('.np-track')
   const scroll = nowPlaying.querySelector('[data-np-scroll]')
-  const startMarquee = () => {
-    if (reducedMotion.matches) return
-    const distance = scroll.scrollWidth - track.clientWidth
-    if (distance <= 0) return
+  const updateMarquee = () => {
+    const distance = scroll.scrollWidth / 2
+    if (reducedMotion.matches || distance <= track.clientWidth) {
+      nowPlaying.classList.remove('marquee')
+      return
+    }
     scroll.style.setProperty('--np-marquee-distance', `${distance}px`)
     scroll.style.setProperty('--np-marquee-duration', `${Math.max(2, distance / 40)}s`)
     nowPlaying.classList.add('marquee')
   }
-  const stopMarquee = () => nowPlaying.classList.remove('marquee')
-  nowPlaying.addEventListener('mouseenter', startMarquee)
-  nowPlaying.addEventListener('mouseleave', stopMarquee)
-  nowPlaying.addEventListener('focusin', startMarquee)
-  nowPlaying.addEventListener('focusout', stopMarquee)
+  updateMarquee()
+  const marqueeObserver = new ResizeObserver(updateMarquee)
+  marqueeObserver.observe(track)
+  marqueeObserver.observe(scroll)
+  reducedMotion.addEventListener('change', updateMarquee)
 }
 
 if (typeof window.__buildWaveform === 'function') {

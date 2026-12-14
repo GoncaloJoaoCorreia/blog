@@ -355,6 +355,10 @@ header nav a[aria-current="page"] {
   white-space: nowrap;
 }
 
+.np-seg {
+  padding-right: 2.5em;
+}
+
 .np-link {
   color: var(--text);
 }

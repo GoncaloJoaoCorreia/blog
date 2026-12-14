@@ -91,12 +91,13 @@ const eqBars = [
 ]
 
 const nowPlayingStrip = ({ ui, nowPlaying }) => {
-  const title = nowPlaying.url
-    ? `<a class="np-link" href="${esc(nowPlaying.url)}" target="_blank" rel="noopener">${esc(nowPlaying.title)}</a>`
+  const link = (extra) => nowPlaying.url
+    ? `<a class="np-link" href="${esc(nowPlaying.url)}" target="_blank" rel="noopener"${extra}>${esc(nowPlaying.title)}</a>`
     : esc(nowPlaying.title)
+  const segment = (titleHtml) => `${titleHtml} — ${esc(nowPlaying.artist)} (${nowPlaying.year})`
   return `<div class="now-playing" data-now-playing>
 <span class="eq" aria-hidden="true">${eqBars.map((bar) => `<span class="eq-bar" style="height:${bar.height}px;animation-duration:${bar.duration};animation-delay:${bar.delay}"></span>`).join('')}</span>
-<span class="np-text"><span class="np-label">${esc(ui.nowPlayingLabel)}</span><span class="np-track"><span class="np-track-scroll" data-np-scroll>${title} — ${esc(nowPlaying.artist)} (${nowPlaying.year})</span></span></span>
+<span class="np-text"><span class="np-label">${esc(ui.nowPlayingLabel)}</span><span class="np-track"><span class="np-track-scroll" data-np-scroll><span class="np-seg">${segment(link(''))}</span><span class="np-seg" aria-hidden="true">${segment(link(' tabindex="-1"'))}</span></span></span></span>
 </div>`
 }
 
