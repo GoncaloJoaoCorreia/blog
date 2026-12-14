@@ -219,7 +219,7 @@ export const blogPage = ({ ui, posts, post }) => `
 ${sidebar({ ui, posts, currentSlug: post.slug })}
 <main id="main">
 <article>
-<p class="path">${esc(ui.blogPathPrefix)}${esc(post.folder)} · ${post.date}</p>
+<p class="path">${esc(ui.blogPathPrefix)}${esc(post.folder)} · ${post.date}${post.readingTime ? ` · ${post.readingTime} ${esc(ui.minRead)}` : ''}</p>
 <h1>${esc(post.title)}</h1>
 <p class="standfirst">${esc(post.standfirst)}</p>
 ${post.soundtrack ? soundtrackRow({ ui, soundtrack: post.soundtrack }) : ''}

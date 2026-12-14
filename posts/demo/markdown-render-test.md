@@ -4,6 +4,7 @@ date: 2026-12-12
 standfirst: Renders every supported markdown element, including Obsidian callouts, highlights, math, footnotes and image embeds.
 soundtrack: dead drop
 draft: true
+readingTime: 1
 ---
 
 Intro paragraph with **bold**, *italic*, ***bold italic***, ~~strikethrough~~, `inline code`, an [inline link](https://example.org), and an autolink: https://example.org

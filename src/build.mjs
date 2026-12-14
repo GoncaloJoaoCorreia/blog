@@ -48,6 +48,9 @@ const loadPosts = () => {
       if (!data.date) {
         throw new Error(`${filePath}: frontmatter "date" is required`)
       }
+      if (data.readingTime !== undefined && (!Number.isInteger(data.readingTime) || data.readingTime <= 0)) {
+        throw new Error(`${filePath}: frontmatter "readingTime" must be a positive integer`)
+      }
       posts.push({
         slug: file.slice(0, -3),
         folder: entry.name,
@@ -56,6 +59,7 @@ const loadPosts = () => {
         standfirst: data.standfirst ? String(data.standfirst) : '',
         soundtrack: data.soundtrack ? String(data.soundtrack) : null,
         draft: data.draft === true,
+        readingTime: data.readingTime ?? null,
         body,
         filePath,
       })
