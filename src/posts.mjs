@@ -51,7 +51,7 @@ export const loadPosts = (postsDir) => {
         standfirst: data.standfirst ? String(data.standfirst) : '',
         soundtrack: data.soundtrack ? String(data.soundtrack) : null,
         draft: data.draft === true,
-        readingTime: data.readingTime ?? null,
+        readingTime: data.readingTime ?? Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / 200)),
         body,
         filePath,
       })

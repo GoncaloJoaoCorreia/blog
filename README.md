@@ -25,6 +25,8 @@ Image assets should be placed in the `posts/assets` folder, which gets copied to
 > [!NOTE]
 > Articles marked as drafts are not published.
 
+Post frontmatter takes `title` and `date` (required) plus optional `standfirst`, `soundtrack`, `draft` and `readingTime`; `readingTime` is auto-computed from the body word count (200 words per minute, minimum 1) when omitted.
+
 Articles are rendered to HTML using [marked]( https://marked.js.org) + [marked-highlight](https://github.com/markedjs/marked-highlight) + [KaTeX](https://katex.org). Custom marked extensions used to support certain Obsidian-style elements: callout blocks, highlights, footnotes, math, and timelines. A `:::timeline` block (optional `range: [minYear, maxYear]`) renders an interactive ruler strip; any heading suffixed with `[timeline:YYYY-MM]` becomes an event on it, with the heading's body as the event content.
 
 ## Dynamic content

@@ -38,8 +38,21 @@ test('loadPosts applies defaults for optional frontmatter', () => {
   const older = posts.find((p) => p.slug === 'older')
   assert.strictEqual(older.standfirst, '')
   assert.strictEqual(older.soundtrack, null)
-  assert.strictEqual(older.readingTime, null)
+  const wordCount = 'Body.'.split(/\s+/).filter(Boolean).length
+  assert.strictEqual(older.readingTime, Math.max(1, Math.ceil(wordCount / 200)))
   assert.strictEqual(older.draft, false)
+})
+
+test('loadPosts auto-computes readingTime from the body word count when omitted', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'blog-about-posts-rt-'))
+  mkdirSync(join(dir, 'cat'), { recursive: true })
+  const words = Array.from({ length: 450 }, (_, i) => `word${i}`).join(' ')
+  writeFileSync(join(dir, 'cat', 'long.md'), `---\ntitle: Long post\ndate: 2026-01-01\n---\n\n${words}\n`)
+  const posts = loadPosts(dir)
+  assert.strictEqual(posts.length, 1)
+  assert.ok(Number.isInteger(posts[0].readingTime))
+  assert.ok(posts[0].readingTime >= 1)
+  assert.strictEqual(posts[0].readingTime, Math.max(1, Math.ceil(450 / 200)))
 })
 
 test('loadPosts preserves standfirst, soundtrack, draft and readingTime', () => {
