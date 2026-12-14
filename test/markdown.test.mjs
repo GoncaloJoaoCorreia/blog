@@ -89,6 +89,31 @@ test('timeline-demo computes the year span and event datetimes', () => {
   assert.strictEqual(tl.usedMath, false)
 })
 
+test('renderPost does not treat currency-like dollar pairs as inline math', () => {
+  const { html, usedMath } = renderSynth('This costs $100 and $200 total.')
+  assert.ok(!html.includes('katex'))
+  assert.strictEqual(usedMath, false)
+  assert.ok(html.includes('$100 and $200'))
+})
+
+test('renderPost renders inline math with special characters', () => {
+  const { html, usedMath } = renderSynth('Euler: $e^{i\\pi}+1=0$ here.')
+  assert.ok(html.includes('katex'))
+  assert.strictEqual(usedMath, true)
+})
+
+test('renderPost renders a simple inline math expression', () => {
+  const { html, usedMath } = renderSynth('The value $x$ is small.')
+  assert.ok(html.includes('katex'))
+  assert.strictEqual(usedMath, true)
+})
+
+test('renderPost still renders block math with double dollars', () => {
+  const { html, usedMath } = renderSynth('$$\nE = mc^2\n$$')
+  assert.ok(html.includes('katex'))
+  assert.strictEqual(usedMath, true)
+})
+
 test('renderPost renders plain markdown (bold, inline code)', () => {
   const { html } = renderSynth('Hello **world** and `code` here.')
   assert.ok(html.includes('<strong>world</strong>'))

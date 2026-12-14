@@ -26,7 +26,7 @@ export const mathInline = (ctx) => ({
     return match ? match.index : undefined
   },
   tokenizer(src) {
-    const match = src.match(/^\$([^\s$][^$\n]*?)\$/)
+    const match = src.match(/^\$([^\s$][^$\n]*?)\$(?!\d)/)
     if (!match) return undefined
     ctx.usedMath = true
     return { type: 'mathInline', raw: match[0], tex: match[1] }
