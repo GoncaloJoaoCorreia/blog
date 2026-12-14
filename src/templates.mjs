@@ -1,6 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { esc } from './html.mjs'
+
+export { esc }
 
 const flagsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'flags')
 
@@ -17,12 +20,6 @@ const flagDims = (id) => {
   }
   return 'height="12"'
 }
-
-export const esc = (value) => String(value)
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
 
 const xmlEsc = (value) => esc(value).replaceAll("'", '&apos;')
 
