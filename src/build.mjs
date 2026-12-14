@@ -7,7 +7,7 @@ import { marked } from 'marked'
 import { markedHighlight } from 'marked-highlight'
 import hljs from 'highlight.js/lib/common'
 import katex from 'katex'
-import { aboutPage, blogEmptyPage, blogIndexRedirect, blogPage, esc, layout, redirectPage, rssFeed } from './templates.mjs'
+import { aboutPage, blogEmptyPage, blogPage, esc, layout, rssFeed } from './templates.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -427,7 +427,7 @@ const writePage = (path, html) => {
 rmSync(dist, { recursive: true, force: true })
 mkdirSync(dist, { recursive: true })
 
-writePage(join(dist, 'index.html'), layout({
+const aboutHtml = layout({
   title: `${content.profile.name} — about`,
   description: content.profile.bio,
   page: 'about',
@@ -436,25 +436,30 @@ writePage(join(dist, 'index.html'), layout({
   content,
   blogHref,
   mathCss,
+  canonical: '/',
   body: aboutPage({ ...content, posts }),
-}))
+})
 
-writePage(join(dist, 'about', 'index.html'), redirectPage('/', `${content.profile.name} — about`))
+writePage(join(dist, 'index.html'), aboutHtml)
+writePage(join(dist, 'about', 'index.html'), aboutHtml)
+
+const postHtml = (post, canonical) => layout({
+  title: `${post.title} — ${content.profile.name}`,
+  description: post.standfirst || content.profile.bio,
+  page: 'blog',
+  showFooter: true,
+  content,
+  blogHref,
+  mathCss,
+  canonical,
+  body: blogPage({ ui: content.ui, posts, post }),
+})
 
 if (posts.length > 0) {
-  writePage(join(dist, 'blog', 'index.html'), blogIndexRedirect(posts[0]))
   for (const post of posts) {
-    writePage(join(dist, 'blog', post.slug, 'index.html'), layout({
-      title: `${post.title} — ${content.profile.name}`,
-      description: post.standfirst || content.profile.bio,
-      page: 'blog',
-      showFooter: true,
-      content,
-      blogHref,
-      mathCss,
-      body: blogPage({ ui: content.ui, posts, post }),
-    }))
+    writePage(join(dist, 'blog', post.slug, 'index.html'), postHtml(post))
   }
+  writePage(join(dist, 'blog', 'index.html'), postHtml(posts[0], `/blog/${posts[0].slug}/`))
 } else {
   writePage(join(dist, 'blog', 'index.html'), layout({
     title: `${content.profile.name} — blog`,

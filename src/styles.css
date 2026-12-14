@@ -137,6 +137,10 @@ header {
   justify-content: space-between;
   gap: 12px;
   width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: clamp(20px, 5vw, 80px);
+  padding-right: clamp(20px, 5vw, 80px);
 }
 
 .brand {
@@ -163,17 +167,6 @@ header nav {
   min-height: 64px;
   font-family: var(--font-mono);
   font-size: 14px;
-}
-
-.container header nav {
-  padding: 0;
-}
-
-body:not([data-page="about"]) .header-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding-left: clamp(20px, 5vw, 80px);
-  padding-right: clamp(20px, 5vw, 80px);
 }
 
 header nav a[aria-current="page"] {
@@ -1404,8 +1397,6 @@ article h1 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
 }
 
 .pager a,
@@ -1430,7 +1421,9 @@ article h1 {
   font-size: 13px;
   line-height: 20px;
   color: var(--muted);
-  margin: 0;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
 }
 
 .license .cc0-mark {

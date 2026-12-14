@@ -44,7 +44,7 @@ ${Object.entries(contact.links).map(([label, url]) => `<a href="${esc(url)}">${e
 </footer>
 `
 
-export const layout = ({ title, description, page, showFooter, container, content, blogHref, mathCss, body }) => `<!doctype html>
+export const layout = ({ title, description, page, showFooter, container, content, blogHref, mathCss, canonical, body }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -52,6 +52,7 @@ export const layout = ({ title, description, page, showFooter, container, conten
 <meta name="color-scheme" content="dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
 <link rel="stylesheet" href="/styles.css">
 ${mathCss ? '<link rel="stylesheet" href="/assets/katex/katex.min.css">' : ''}
 <link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -61,7 +62,7 @@ ${mathCss ? '<link rel="stylesheet" href="/assets/katex/katex.min.css">' : ''}
 </head>
 <body data-page="${esc(page)}">
 <a class="skip-link" href="#main">${esc(content.ui.skipLink)}</a>
-${container ? `<div class="container">${header({ ...content, page, blogHref })}${body}</div>${showFooter ? footer(content) : ''}` : `${header({ ...content, page, blogHref })}${body}${showFooter ? footer(content) : ''}`}
+${header({ ...content, page, blogHref })}${container ? `<div class="container">${body}</div>${showFooter ? footer(content) : ''}` : `${body}${showFooter ? footer(content) : ''}`}
 <script src="/app.js" defer></script>
 </body>
 </html>
@@ -226,11 +227,11 @@ ${sidebar({ ui, posts, currentSlug: post.slug })}
 <p class="standfirst">${esc(post.standfirst)}</p>
 ${post.soundtrack ? soundtrackRow({ ui, soundtrack: post.soundtrack }) : ''}
 <div class="body">${post.html}</div>
+<p class="license">${cc0Mark}<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">${esc(ui.licenseMark)}</a> · ${esc(ui.licenseNote)}</p>
 <nav class="pager" aria-label="more posts">
 ${post.newer ? `<a href="/blog/${post.newer.slug}/">${esc(ui.newer)}</a>` : '<span class="pager-slot" aria-hidden="true"></span>'}
 ${post.older ? `<a href="/blog/${post.older.slug}/">${esc(ui.older)}</a>` : '<span class="pager-slot" aria-hidden="true"></span>'}
 </nav>
-<p class="license">${cc0Mark}<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">${esc(ui.licenseMark)}</a> · ${esc(ui.licenseNote)}</p>
 </article>
 </main>
 </div>
@@ -244,26 +245,6 @@ ${sidebar({ ui, posts, currentSlug: null })}
 </main>
 </div>
 `
-
-export const redirectPage = (target, title) => `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<link rel="canonical" href="${esc(target)}">
-<title>${esc(title)}</title>
-<style>html{background:#0C0D0C;color-scheme:dark}@view-transition{navigation:auto}</style>
-<script>location.replace(${JSON.stringify(target)})</script>
-<noscript><meta http-equiv="refresh" content="0; url=${esc(target)}"></noscript>
-</head>
-<body>
-<p><a href="${esc(target)}">${esc(title)}</a></p>
-</body>
-</html>
-`
-
-export const blogIndexRedirect = (post) => redirectPage(`/blog/${post.slug}/`, post.title)
 
 export const rssFeed = ({ profile, posts }) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
