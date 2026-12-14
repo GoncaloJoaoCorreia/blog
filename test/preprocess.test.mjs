@@ -38,3 +38,28 @@ test('embedsToImages falls back to the file name for a numeric alt', () => {
 test('embedsToImages throws for a missing file in posts/assets', () => {
   assert.throws(() => embedsToImages('![[nope.png|alt]]', ctx), /embed not found/)
 })
+
+test('extractFootnotes leaves footnote definitions inside fenced code blocks verbatim', () => {
+  const body = 'Text with a note.[^a]\n\n```\n[^a]: inside the fence\n```\n\n[^b]: real definition\n'
+  const { cleaned, definitions } = extractFootnotes(body)
+  assert.strictEqual(definitions.size, 1)
+  assert.strictEqual(definitions.get('b'), 'real definition')
+  assert.ok(!definitions.has('a'))
+  assert.ok(cleaned.includes('[^a]: inside the fence'))
+  assert.ok(!cleaned.includes('[^b]:'))
+})
+
+test('extractFootnotes leaves tilde-fenced code blocks untouched', () => {
+  const body = '~~~\n[^x]: tilde definition\n~~~\n'
+  const { cleaned, definitions } = extractFootnotes(body)
+  assert.strictEqual(definitions.size, 0)
+  assert.strictEqual(cleaned, body)
+})
+
+test('embedsToImages leaves Obsidian embeds inside fenced code blocks verbatim', () => {
+  const body = '```\n![[demo.png]]\n```\n\n![[demo.png|top level]]\n'
+  const out = embedsToImages(body, ctx)
+  assert.ok(out.includes('```\n![[demo.png]]\n```'))
+  assert.ok(out.includes('![top level](/assets/demo.png)'))
+  assert.ok(!out.includes('![[demo.png|top level]]'))
+})
