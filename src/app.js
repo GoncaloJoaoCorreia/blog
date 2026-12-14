@@ -43,7 +43,6 @@ if (waveform) {
     clearTimeout(waveTimer)
     waveTimer = setTimeout(buildWave, 150)
   })
-  buildWave()
 }
 
 const storageKey = 'blog-sidebar-collapsed'

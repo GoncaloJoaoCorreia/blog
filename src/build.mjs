@@ -244,7 +244,9 @@ const tlHeadingExtension = {
   renderer(token) {
     const date = token.date
     const month = date.monthName ? `<span class="tl-event-month">${esc(date.monthName)}</span>` : ''
-    return `<time class="tl-date" datetime="${date.iso}"><span class="tl-event-year">${date.year}</span>${month}</time>\n<h${token.depth} id="tl-event-${token.tlIndex}" class="tl-event-head" data-tl-event data-tl-year="${date.year}" data-tl-title="${esc(token.plainTitle)}">${this.parser.parseInline(token.tokens)}</h${token.depth}>\n`
+    const first = timelineEvents.reduce((a, b) => (b.date.frac < a.date.frac ? b : a))
+    const isActive = token.tlIndex === first.tlIndex
+    return `<time class="tl-date" datetime="${date.iso}"><span class="tl-event-year">${date.year}</span>${month}</time>\n<h${token.depth} id="tl-event-${token.tlIndex}" class="tl-event-head${isActive ? ' is-active' : ''}" data-tl-event data-tl-year="${date.year}" data-tl-title="${esc(token.plainTitle)}">${this.parser.parseInline(token.tokens)}</h${token.depth}>\n`
   },
 }
 

@@ -1,8 +1,22 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const flagsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'flags')
+
+const flagDims = (id) => {
+  try {
+    const svg = readFileSync(join(flagsDir, `${id}.svg`), 'utf8').slice(0, 400)
+    const w = Number(/width="([0-9.]+)"/.exec(svg)?.[1])
+    const h = Number(/height="([0-9.]+)"/.exec(svg)?.[1])
+    if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
+      return `width="${Math.round((w / h) * 12 * 100) / 100}" height="12"`
+    }
+  } catch {
+    // unreadable svg: fall back to height only
+  }
+  return 'height="12"'
+}
 
 export const esc = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -93,7 +107,7 @@ const locationCell = (location) => {
   const items = location.map((entry) => {
     const id = String(entry.flag || '')
     return /^[a-z0-9-]+$/.test(id) && existsSync(join(flagsDir, `${id}.svg`))
-      ? `<img class="flag" src="/assets/flags/${id}.svg" alt="" title="${esc(entry.name)}" loading="lazy">`
+      ? `<img class="flag" src="/assets/flags/${id}.svg" alt="" title="${esc(entry.name)}" ${flagDims(id)}>`
       : esc(entry.name)
   })
   return `<span class="loc" role="img" aria-label="${label}">${items.join('<span class="sep" aria-hidden="true">›</span>')}</span>`
