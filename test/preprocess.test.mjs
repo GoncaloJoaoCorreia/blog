@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
@@ -37,6 +39,13 @@ test('embedsToImages falls back to the file name for a numeric alt', () => {
 
 test('embedsToImages throws for a missing file in posts/assets', () => {
   assert.throws(() => embedsToImages('![[nope.png|alt]]', ctx), /embed not found/)
+})
+
+test('embedsToImages URL-encodes asset names with spaces', () => {
+  const assetsDir = mkdtempSync(join(tmpdir(), 'blog-about-assets-'))
+  writeFileSync(join(assetsDir, 'my file.png'), 'png')
+  const out = embedsToImages('![[my file.png]]', { filePath: 'x.md', assetsDir })
+  assert.strictEqual(out, '![my file.png](/assets/my%20file.png)')
 })
 
 test('extractFootnotes leaves footnote definitions inside fenced code blocks verbatim', () => {

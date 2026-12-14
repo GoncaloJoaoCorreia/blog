@@ -52,5 +52,6 @@ export const embedsToImages = (body, ctx) => mapOutsideCode(body, (text) => text
     throw new Error(`${ctx.filePath}: embed not found in posts/assets/: ${name}`)
   }
   const altText = !alt || /^\d+$/.test(alt.trim()) ? name : alt.trim()
-  return `![${altText}](/assets/${name})`
+  const url = name.split('/').map(encodeURIComponent).join('/')
+  return `![${altText}](/assets/${url})`
 }))
