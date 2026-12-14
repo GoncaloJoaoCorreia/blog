@@ -89,6 +89,13 @@ test('timeline-demo computes the year span and event datetimes', () => {
   assert.strictEqual(tl.usedMath, false)
 })
 
+test('timeline-demo expanded head is an overview, not the current event', () => {
+  assert.ok(tl.html.includes('<div class="timeline-head">\n<span class="tl-label">timeline · 1976–2013</span>\n<span class="tl-total">7 events</span>\n</div>'))
+  assert.strictEqual(tl.html.split('class="tl-btn"').length - 1, 2)
+  assert.ok(tl.html.includes('data-tl-bar-prev'))
+  assert.ok(tl.html.includes('data-tl-bar-next'))
+})
+
 test('renderPost does not treat currency-like dollar pairs as inline math', () => {
   const { html, usedMath } = renderSynth('This costs $100 and $200 total.')
   assert.ok(!html.includes('katex'))

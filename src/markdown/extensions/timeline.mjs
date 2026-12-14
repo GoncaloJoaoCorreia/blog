@@ -143,17 +143,8 @@ export const timeline = (ctx) => ({
 </div>
 </div>
 <div class="timeline-head">
-<div class="tl-current">
-<span class="tl-year" data-tl-year>${first.date.year}</span>
-<span class="tl-current-meta">
-<span class="tl-count" data-tl-count data-tl-count-format="${esc(ui.timelineEventOf)}">${esc(fillTemplate(ui.timelineEventOf, { n: 1, m: sorted.length }))}</span>
-<span class="tl-current-title" data-tl-title>${esc(first.title)}</span>
-</span>
-</div>
-<div class="tl-nav">
-<button type="button" class="tl-btn" data-tl-prev aria-label="${esc(ui.timelinePrev)}" disabled>←</button>
-<button type="button" class="tl-btn" data-tl-next aria-label="${esc(ui.timelineNext)}">→</button>
-</div>
+<span class="tl-label">${esc(ui.timelineLabel)} · ${esc(fillTemplate(ui.timelineRange, { min, max }))}</span>
+<span class="tl-total">${esc(fillTemplate(ui.timelineEvents, { n: sorted.length }))}</span>
 </div>
 <div class="timeline-ruler">
 <div class="timeline-track" style="--tl-years:${span};--tl-tick-every:${niceTickStep(span)}">

@@ -1207,16 +1207,21 @@ article h1 {
   gap: 16px;
 }
 
-.body .tl-current {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  min-width: 0;
+.body .tl-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.body .tl-total {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .body .tl-year {
   font-family: var(--font-grotesk);
-  font-size: clamp(44px, 7vw, 72px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;

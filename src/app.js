@@ -148,12 +148,13 @@ for (const timeline of timelines) {
   const events = [...scope.querySelectorAll('[data-tl-event]')]
   if (!events.length) continue
   const bar = timeline.querySelector('[data-tl-bar]')
+  const barScope = bar || timeline
   const markers = [...timeline.querySelectorAll('[data-tl-goto]')]
-  const yearEls = [...timeline.querySelectorAll('.tl-year')]
-  const countEls = [...timeline.querySelectorAll('.tl-count')]
-  const titleEls = [...timeline.querySelectorAll('.tl-current-title')]
-  const prevButtons = [...timeline.querySelectorAll('[data-tl-prev], [data-tl-bar-prev]')]
-  const nextButtons = [...timeline.querySelectorAll('[data-tl-next], [data-tl-bar-next]')]
+  const yearEls = [...barScope.querySelectorAll('.tl-year')]
+  const countEls = [...barScope.querySelectorAll('.tl-count')]
+  const titleEls = [...barScope.querySelectorAll('.tl-current-title')]
+  const prevButtons = [...barScope.querySelectorAll('[data-tl-bar-prev]')]
+  const nextButtons = [...barScope.querySelectorAll('[data-tl-bar-next]')]
   const order = markers.map((marker) => Number(marker.dataset.tlGoto))
   let active = -1
   let suppressUntil = 0

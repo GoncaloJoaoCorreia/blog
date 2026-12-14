@@ -43,4 +43,4 @@ Reporting based on documents from Edward Snowden reveals mass surveillance by th
 
 What had been argued on mailing lists for twenty years is now front-page news, and encryption by default starts to move from niche to normal.
 
-Scroll the page and watch the header track the current event, or use the arrows and the markers on the ruler to jump between events.
+The strip above is an overview of the whole timeline — click a marker on the ruler to jump straight to that event. Scroll the page and the bar at the top tracks the current event as you read.
