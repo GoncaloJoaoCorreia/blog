@@ -184,12 +184,14 @@ ${latest.map((post) => `<li><a href="/blog/${post.slug}/"><span class="post-date
 
 export const aboutPage = ({ profile, ui, posts, tracks, repos }) => {
   const hasTracks = (tracks.tracks || []).length > 0
+  const [namePart, ...rest] = profile.name.split('@')
+  const handle = rest.length ? '@' + rest.join('@') : ''
   return `
 <main id="main">
 <p class="prompt">${esc(ui.whoami)}</p>
 <section class="intro">
 <div class="intro-text">
-<h1>${esc(profile.name)}<span class="accent-underscore">_</span></h1>
+<h1>${esc(namePart)}${handle ? `<span class="accent-underscore">${esc(handle)}</span>` : ''}</h1>
 <p class="bio">${esc(profile.bio)}</p>
 <p class="cta"><a class="btn btn-primary" href="/blog/">${esc(ui.readBlog)}</a>${hasTracks ? `<a class="btn" href="#tracks">${esc(ui.hearNoise)}</a>` : ''}</p>
 </div>
