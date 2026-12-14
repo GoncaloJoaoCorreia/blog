@@ -2,8 +2,17 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import matter from 'gray-matter'
 
+const isoDateOnly = /^\d{4}-\d{2}-\d{2}$/
+
 const normalizeDate = (value, filePath) => {
-  const date = value instanceof Date ? value : new Date(value)
+  let date
+  if (value instanceof Date) {
+    date = value
+  } else if (typeof value === 'string' && isoDateOnly.test(value)) {
+    date = new Date(`${value}T00:00:00Z`)
+  } else {
+    date = new Date(value)
+  }
   if (Number.isNaN(date.getTime())) {
     throw new Error(`${filePath}: invalid date "${value}"`)
   }

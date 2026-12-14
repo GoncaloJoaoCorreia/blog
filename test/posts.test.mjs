@@ -87,3 +87,11 @@ test('loadPosts throws on duplicate slugs across folders', () => {
   writePost(dir, 'beta', 'same.md', 'title: Second\ndate: 2026-01-02\n')
   assert.throws(() => loadPosts(dir), /duplicate post slug "same"/)
 })
+
+test('loadPosts parses a date-only frontmatter string as UTC', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'blog-about-posts-date-'))
+  writePost(dir, 'cat', 'iso.md', 'title: ISO date\ndate: "2026-12-14"\n')
+  const posts = loadPosts(dir)
+  assert.strictEqual(posts.length, 1)
+  assert.strictEqual(posts[0].date, '2026-12-14')
+})
