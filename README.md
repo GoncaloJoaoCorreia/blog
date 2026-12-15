@@ -29,6 +29,10 @@ Post frontmatter takes `title` and `date` (required) plus optional `standfirst`,
 
 Articles are rendered to HTML using [marked]( https://marked.js.org) + [marked-highlight](https://github.com/markedjs/marked-highlight) + [KaTeX](https://katex.org). Custom marked extensions used to support certain Obsidian-style elements: callout blocks, highlights, footnotes, math, and timelines.
 
+> [!CAUTION]
+> The sister repo [obsidian-timeline](https://github.com/GoncaloJoaoCorreia/obsidian-timeline) implements an Obsidian plugin to preview the same timeline block rendered by the `marked` extension bundled here.
+> Changes to the extension that change the rendered component should also be reflected in the Obsidian plugin.
+
 ## Dynamic content
 [`update-activity.js`](./scripts/update-activity.mjs) updates the "now playing" and "active repos" sections by querying the Github and Spotify APIs.
 Runs in a scheduled weekly workflow [`update-activity.yml`](.github/workflows/update-activity.yml) which directly updates `main`.

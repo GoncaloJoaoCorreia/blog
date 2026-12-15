@@ -1,4 +1,5 @@
-.DS_STORE
+.DS_Store
+.obsidian/
 docs/
 node_modules/
 dist/
