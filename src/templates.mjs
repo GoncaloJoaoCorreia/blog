@@ -166,7 +166,7 @@ const reposSection = ({ ui, repos }) => {
   return `<section id="repos" class="repos">
 <div class="section-head"><h2>${esc(ui.activeRepos)}</h2>${allLink}</div>
 <ul class="repo-grid">
-${list.map((repo) => `<li><a class="repo-card" href="${esc(repo.url)}"><span class="repo-head">${githubIcon}<span class="repo-name">${esc(repo.name)}</span><span class="repo-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">${esc(repo.description)}</span><span class="repo-foot"><span class="lang-dot" style="background:${esc(repo.languageColor)}"></span><span>${esc(repo.language)}</span><span class="repo-updated">${esc(repo.updated)}</span></span></a></li>`).join('\n')}
+${list.map((repo) => `<li><a class="repo-card" href="${esc(repo.url)}"><span class="repo-head">${githubIcon}<span class="repo-name">${esc(repo.name)}</span><span class="repo-arrow" aria-hidden="true">↗</span></span><span class="repo-desc">${esc(repo.description)}</span><span class="repo-foot"><span class="lang-dot" style="background:${esc(repo.languageColor)}"></span><span>${esc(repo.language)}</span><time class="repo-updated" datetime="${esc(repo.updatedAt)}">${esc(repo.updatedAt.slice(0, 10))}</time></span></a></li>`).join('\n')}
 </ul>
 </section>`
 }

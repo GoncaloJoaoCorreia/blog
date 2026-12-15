@@ -46,3 +46,45 @@ test('aboutPage renders the server-side waveform without an inline script', () =
   assert.ok(html.includes('class="wave-bar"'))
   assert.ok(!html.includes('<script>'))
 })
+
+test('aboutPage renders repo updated timestamps as time elements with an ISO datetime', () => {
+  const ui = {
+    whoami: '$ whoami',
+    readBlog: 'read the blog',
+    hearNoise: 'hear the noise',
+    locationLabel: 'location',
+    languagesLabel: 'languages',
+    playsLabel: 'plays',
+    nowPlayingLabel: 'now playing',
+    recentTransmissions: 'transmissions',
+    activeRepos: 'repos',
+    allRepos: 'all repos',
+    latestWriting: 'latest writing',
+    allPosts: 'all posts',
+  }
+  const fullProfile = {
+    name: 'Test Person',
+    brand: 'test',
+    bio: 'A test bio',
+    location: 'somewhere',
+    languages: 'en',
+    plays: 'chess',
+    nowPlaying: { title: 'Track', artist: 'Artist', year: '2026' },
+  }
+  const repos = {
+    allReposUrl: 'https://github.com/test',
+    repos: [
+      {
+        name: 'demo',
+        url: 'https://github.com/test/demo',
+        description: 'Demo repo',
+        language: 'TypeScript',
+        languageColor: '#3178c6',
+        commits: 5,
+        updatedAt: '2026-12-14T10:00:00.000Z',
+      },
+    ],
+  }
+  const html = aboutPage({ profile: fullProfile, ui, posts: [], tracks: { tracks: [] }, repos })
+  assert.ok(html.includes('<time class="repo-updated" datetime="2026-12-14T10:00:00.000Z">2026-12-14</time>'))
+})

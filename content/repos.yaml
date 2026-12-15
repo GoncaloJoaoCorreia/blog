@@ -6,18 +6,18 @@ repos:
     language: TypeScript
     languageColor: "#3178c6"
     commits: 82
-    updated: 2 days ago
+    updatedAt: 2026-12-13T11:06:02.862Z
   - name: postbox
     url: https://github.com/GoncaloJoaoCorreia/postbox
     description: Self-hosted parcel tracking with built-in MCP server.
     language: Kotlin
     languageColor: "#A97BFF"
     commits: 43
-    updated: yesterday
+    updatedAt: 2026-12-14T11:06:02.862Z
   - name: micstream
     url: https://github.com/GoncaloJoaoCorreia/micstream
     description: Microphone over LAN streaming
     language: Rust
     languageColor: "#dea584"
     commits: 10
-    updated: 3 months ago
+    updatedAt: 2026-09-16T11:06:02.862Z
