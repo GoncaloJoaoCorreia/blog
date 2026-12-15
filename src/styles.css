@@ -204,6 +204,10 @@ header nav a[aria-current="page"] {
 
 .accent-underscore {
   color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .bio {

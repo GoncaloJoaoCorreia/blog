@@ -1,5 +1,7 @@
 # email: "you@example.org"
 links:
+  mail: mailto:goncalo@theaerie.eu
   git: "https://github.com/GoncaloJoaoCorreia"
   bsky: https://mu.social/profile/goncalo.eurosky.social
+  li: "https://www.linkedin.com/in/goncalojoaocorreia"
   rss: "/rss.xml"
