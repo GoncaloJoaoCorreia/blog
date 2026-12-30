@@ -15,6 +15,7 @@ This site uses YAML files for static strings.
 | `profile.yaml` | Site and personal identity                   |
 | `contact.yaml` | Footer contact block                         |
 | `ui.yaml`      | All UI strings                               |
+| `licenses.yaml` | License presets for the post `license` property |
 | `tracks.yaml`  | Tracks list for a future music section (TBD) |
 | `repos.yaml`   | Active repos section                         |
 
@@ -25,7 +26,9 @@ Image assets should be placed in the `posts/assets` folder, which gets copied to
 > [!NOTE]
 > Articles marked as drafts are not published.
 
-Post frontmatter takes `title` and `date` (required) plus optional `standfirst`, `soundtrack`, `draft` and `readingTime`; `readingTime` is auto-computed from the body word count (200 words per minute, minimum 1) when omitted.
+Post frontmatter takes `title` and `date` (required) plus optional `standfirst`, `soundtrack`, `draft`, `readingTime` and `license`; `readingTime` is auto-computed from the body word count (200 words per minute, minimum 1) when omitted.
+
+`license` declares the article's license and is rendered at the bottom of the post. Set it to a known id from `content/licenses.yaml` (`license: cc-by-sa`), add overrides (`license: { id: cc-by-sa, note: … }`), or declare a fully custom license (`license: { name: …, url: … }`). Omit it to render no license line.
 
 Articles are rendered to HTML using [marked]( https://marked.js.org) + [marked-highlight](https://github.com/markedjs/marked-highlight) + [KaTeX](https://katex.org). Custom marked extensions used to support certain Obsidian-style elements: callout blocks, highlights, footnotes, math, and timelines.
 
@@ -52,4 +55,4 @@ Deploys on every push to `main` through [`trigger-build.yml`](.github/workflows/
 ## License
 All code in this repo is released to the public domain under the [Unlicense](https://unlicense.org).
 
-Articles and all content is marked [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) unless otherwise specified.
+Each article declares its own license in its frontmatter `license` property (everything on this site uses CC0 1.0); see `content/licenses.yaml` for the known presets.

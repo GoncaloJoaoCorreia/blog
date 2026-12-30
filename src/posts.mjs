@@ -19,7 +19,33 @@ const normalizeDate = (value, filePath) => {
   return date.toISOString().slice(0, 10)
 }
 
-export const loadPosts = (postsDir) => {
+const normalizeLicense = (value, licenses, filePath) => {
+  if (value === undefined || value === null) return null
+  const license = typeof value === 'string' ? { id: value } : value
+  if (typeof license !== 'object' || Array.isArray(license)) {
+    throw new Error(`${filePath}: frontmatter "license" must be a license id or a mapping`)
+  }
+  const { id, name, url, note } = license
+  for (const [key, entry] of Object.entries({ id, name, url, note })) {
+    if (entry !== undefined && typeof entry !== 'string') {
+      throw new Error(`${filePath}: frontmatter "license.${key}" must be a string`)
+    }
+  }
+  if (id !== undefined && !licenses[id]) {
+    throw new Error(`${filePath}: unknown license id "${id}" (known: ${Object.keys(licenses).join(', ')})`)
+  }
+  if (id === undefined && !(name && url)) {
+    throw new Error(`${filePath}: frontmatter "license" needs a known "id" or both "name" and "url"`)
+  }
+  const normalized = {}
+  if (id) normalized.id = id
+  if (name) normalized.name = name
+  if (url) normalized.url = url
+  if (note) normalized.note = note
+  return normalized
+}
+
+export const loadPosts = (postsDir, licenses = {}) => {
   if (!existsSync(postsDir)) return []
   const posts = []
   const seenSlugs = new Map()
@@ -51,6 +77,7 @@ export const loadPosts = (postsDir) => {
         standfirst: data.standfirst ? String(data.standfirst) : '',
         soundtrack: data.soundtrack ? String(data.soundtrack) : null,
         draft: data.draft === true,
+        license: normalizeLicense(data.license, licenses, filePath),
         readingTime: data.readingTime ?? Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / 200)),
         body,
         filePath,

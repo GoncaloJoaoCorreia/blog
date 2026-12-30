@@ -1440,14 +1440,14 @@ article h1 {
   padding-top: 24px;
 }
 
-.license .cc0-mark {
+.license .license-mark {
   width: 15px;
   height: 15px;
   vertical-align: -2px;
   margin-right: 2px;
 }
 
-.license .cc0-mark:last-of-type {
+.license .license-mark:last-of-type {
   margin-right: 6px;
 }
 

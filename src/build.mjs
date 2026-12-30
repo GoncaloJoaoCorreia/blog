@@ -14,7 +14,7 @@ const includeDrafts = process.argv.includes('--drafts')
 
 const content = loadContent(root)
 
-const allPosts = loadPosts(postsDir)
+const allPosts = loadPosts(postsDir, content.licenses)
 const posts = includeDrafts ? allPosts : allPosts.filter((post) => !post.draft)
 
 for (const post of posts) {
@@ -75,7 +75,7 @@ const postHtml = (post, canonical) => layout({
   blogHref,
   mathCss: post.usedMath,
   canonical,
-  body: blogPage({ ui: content.ui, posts, post }),
+  body: blogPage({ ui: content.ui, licenses: content.licenses, posts, post }),
 })
 
 if (posts.length > 0) {

@@ -10,4 +10,5 @@ export const loadContent = (root) => ({
   tracks: readContent(root, 'tracks'),
   repos: readContent(root, 'repos'),
   ui: readContent(root, 'ui'),
+  licenses: readContent(root, 'licenses'),
 })

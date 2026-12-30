@@ -3,6 +3,7 @@ title: Timeline demo
 date: 2026-12-14
 standfirst: A draft post showcasing the :::timeline block — headings marked with [timeline:YYYY-MM] become events on an interactive ruler.
 draft: true
+license: cc0
 ---
 
 The strip below is a single `:::timeline` block in the Markdown source. Each section heading marked with `[timeline:…]` becomes an event on the ruler, and the heading's date drives its position.

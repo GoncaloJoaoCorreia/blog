@@ -5,6 +5,7 @@ standfirst: Renders every supported markdown element, including Obsidian callout
 soundtrack: dead drop
 draft: true
 readingTime: 1
+license: cc0
 ---
 
 Intro paragraph with **bold**, *italic*, ***bold italic***, ~~strikethrough~~, `inline code`, an [inline link](https://example.org), and an autolink: https://example.org
